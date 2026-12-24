@@ -1,0 +1,5 @@
+**/target
+.env
+rustc-ice-*.txt
+.direnv
+crates.io-index

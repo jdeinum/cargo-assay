@@ -1,0 +1,46 @@
+[advisories]
+unmaintained = "workspace"
+yanked = "deny"
+
+# Permissive licenses only. Anything else fails for manual review.
+[licenses]
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "BSL-1.0",
+    # Mozilla CA bundle (webpki roots)
+    "CDLA-Permissive-2.0",
+    "Unicode-3.0",
+    "Unlicense",
+    "Zlib",
+]
+confidence-threshold = 0.8
+private = { ignore = true }
+
+# crates.io only. Git and alt-registry deps must be allowed explicitly.
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+
+[bans]
+# Fail when a NEW crate gets pulled in at multiple versions. The skip list is
+# what's duplicated upstream today. Prune it as upstreams converge.
+multiple-versions = "deny"
+wildcards = "deny"
+allow-wildcard-paths = true
+skip = [
+    { crate = "base64" },
+    { crate = "getrandom" },
+    { crate = "hashbrown" },
+    { crate = "lock_api" },
+    { crate = "parking_lot" },
+    { crate = "parking_lot_core" },
+    { crate = "redox_syscall" },
+    { crate = "syn" },
+    { crate = "windows-link" },
+    { crate = "windows-sys" },
+]

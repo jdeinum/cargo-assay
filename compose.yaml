@@ -1,0 +1,21 @@
+name: cargo-assay
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: picker
+      POSTGRES_PASSWORD: picker
+      POSTGRES_DB: picker
+    ports:
+      - "5432:5432"
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U picker -d picker"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  db:

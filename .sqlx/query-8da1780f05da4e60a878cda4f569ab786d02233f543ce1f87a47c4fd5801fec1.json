@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO version (crate_id, version)\n             SELECT c.id, t.version\n             FROM unnest($1::text[], $2::text[]) AS t(name, version)\n             JOIN crate c ON c.name = t.name\n             ON CONFLICT (crate_id, version) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "TextArray",
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8da1780f05da4e60a878cda4f569ab786d02233f543ce1f87a47c4fd5801fec1"
+}

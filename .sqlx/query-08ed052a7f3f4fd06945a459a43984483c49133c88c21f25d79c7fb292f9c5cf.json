@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO cycle_version (cycle_id, version_id)\n             SELECT $1, v.id\n             FROM unnest($2::text[], $3::text[]) AS t(name, version)\n             JOIN crate c ON c.name = t.name\n             JOIN version v ON v.crate_id = c.id AND v.version = t.version\n             ON CONFLICT DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "TextArray",
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "08ed052a7f3f4fd06945a459a43984483c49133c88c21f25d79c7fb292f9c5cf"
+}

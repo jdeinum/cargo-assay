@@ -1,0 +1,12 @@
+[database]
+# URL is a secret. Set PICKER__DATABASE__URL instead.
+# url = ""
+
+[index]
+path = "crates.io-index"
+
+# How far back in history we look for crates on the first run, does nothing
+# after the first run.
+# NOTE: The crates.io index periodically squashes for performance reasons. If
+# our lookback is too high, we'll capture everything.
+lookback_days = 180

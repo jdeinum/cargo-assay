@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO crate (name)\n             SELECT DISTINCT name FROM unnest($1::text[]) AS t(name)\n             ON CONFLICT (name) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "82c7a6a5f4afed31e029f07e94fbf4e50a0d8c47c1173f1a60cc9d4cf2175d0b"
+}

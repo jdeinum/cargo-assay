@@ -1,0 +1,41 @@
+[package]
+name = "picker"
+description = "Records crate versions added or changed in the crates.io index"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", default-features = false, features = [
+    "derive",
+    "std",
+    "help",
+    "usage",
+    "error-context",
+    "env",
+] }
+config = { version = "0.15.27", default-features = false, features = ["toml"] }
+crates-index-diff = { version = "34.0.0", default-features = false, features = [
+    "http-reqwest",
+    "sha1",
+] }
+jiff = { version = "1.1.1", features = ["serde"] }
+jiff-sqlx = { version = "1.0.0", features = ["postgres"] }
+secrecy = { version = "0.10.3", features = ["serde"] }
+serde = { version = "1.0.230", features = ["derive"] }
+sqlx = { version = "0.9.1", default-features = false, features = [
+    "runtime-tokio",
+    "tls-rustls",
+    "postgres",
+    "macros",
+    "migrate",
+] }
+tokio = { version = "1.55.0", features = ["rt-multi-thread", "macros"] }
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+
+[lints]
+workspace = true
