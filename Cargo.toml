@@ -11,7 +11,16 @@ publish = false
 
 [workspace.dependencies]
 anyhow = "1.0.105"
+clap = { version = "4.6.10", default-features = false, features = [
+    "derive",
+    "std",
+    "help",
+    "usage",
+    "error-context",
+    "env",
+] }
 jiff = "1.1.1"
+serde = { version = "1.0.230", features = ["derive"] }
 sqlx = { version = "0.9.1", default-features = false, features = [
     "runtime-tokio",
     "tls-rustls",

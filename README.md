@@ -19,10 +19,11 @@ I'll write about the progress [here](https://nullspaces.io/blog).
 
 ## Development
 
-| Crate                     | Purpose                                                        |
-| ------------------------- | -------------------------------------------------------------- |
-| [`db`](crates/db)         | Postgres schema and shared domain types                        |
-| [`picker`](crates/picker) | Records crate versions added or changed in the crates.io index |
+| Crate                         | Purpose                                                        |
+| ----------------------------- | -------------------------------------------------------------- |
+| [`db`](crates/db)             | Postgres schema and shared domain types                        |
+| [`picker`](crates/picker)     | Records crate versions added or changed in the crates.io index |
+| [`verifier`](crates/verifier) | Checks a published crate against its source                    |
 
 ```sh
 git config core.hooksPath .githooks   # fmt, clippy, deny on push
