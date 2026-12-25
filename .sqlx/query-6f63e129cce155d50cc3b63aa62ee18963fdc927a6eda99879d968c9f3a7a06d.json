@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE job\n             SET status = (CASE WHEN attempts < $1 THEN 'queued' ELSE 'failed' END)::job_status,\n                 finished_at = CASE WHEN attempts < $1 THEN NULL ELSE now() END,\n                 run_after = now(),\n                 lease_expires_at = NULL,\n                 last_error = 'lease expired'\n             WHERE status = 'running' AND lease_expires_at < now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6f63e129cce155d50cc3b63aa62ee18963fdc927a6eda99879d968c9f3a7a06d"
+}

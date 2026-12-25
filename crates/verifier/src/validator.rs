@@ -37,6 +37,13 @@ pub enum ValidatorKind {
 }
 
 impl ValidatorKind {
+    /// The name used on the command line and in the database.
+    #[must_use]
+    pub fn name(self) -> String {
+        self.to_possible_value()
+            .map_or_else(String::new, |v| v.get_name().to_owned())
+    }
+
     #[must_use]
     pub fn validator(self) -> Box<dyn Validator> {
         match self {

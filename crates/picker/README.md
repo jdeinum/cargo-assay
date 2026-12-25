@@ -25,6 +25,9 @@ still open.
 
 ## Configuration
 
+`just run` uses the [`picker.toml`](picker.toml) in this directory. On its own, the binary
+looks in the current directory.
+
 Read from `picker.toml` (or `--config <path>` / `PICKER_CONFIG`). The file is
 optional, every setting has a default. Any setting can be overridden with
 `PICKER__<SECTION>__<KEY>`, e.g. `PICKER__INDEX__LOOKBACK_DAYS=30`.

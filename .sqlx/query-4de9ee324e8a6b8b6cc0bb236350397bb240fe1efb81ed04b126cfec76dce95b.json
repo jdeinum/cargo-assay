@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO job (version_id, kind, validator, toolchain, env_rev)\n             SELECT v.id, 'verify', $1, $2, $3\n             FROM version v\n             WHERE NOT EXISTS (\n                 SELECT FROM job j\n                 WHERE j.version_id = v.id AND j.kind = 'verify'\n                   AND j.validator = $1 AND j.toolchain = $2 AND j.env_rev = $3\n             )\n             ON CONFLICT DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4de9ee324e8a6b8b6cc0bb236350397bb240fe1efb81ed04b126cfec76dce95b"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO verify_file\n                 (job_id, path, published_sha256, source_sha256, changed_values)\n             SELECT $1, path, published_sha256, source_sha256, \"values\"\n             FROM jsonb_to_recordset($2::text::jsonb)\n                 AS f(path text, published_sha256 text, source_sha256 text, \"values\" jsonb)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6f17dd94e14dfdddedcc7112a709ba030e59d16529a2ade05af949f9566346e0"
+}

@@ -10,21 +10,21 @@ publish.workspace = true
 [dependencies]
 anyhow.workspace = true
 clap.workspace = true
-config = { version = "0.15.27", default-features = false, features = ["toml"] }
+config.workspace = true
 crates-index-diff = { version = "34.0.0", default-features = false, features = [
     "http-reqwest",
     "sha1",
 ] }
-hex = "0.4.3"
+hex.workspace = true
 jiff = { workspace = true, features = ["serde"] }
 db = { path = "../db" }
 jiff-sqlx = { version = "1.0.0", features = ["postgres"] }
-secrecy = { version = "0.10.3", features = ["serde"] }
+secrecy.workspace = true
 serde.workspace = true
 sqlx.workspace = true
-tokio = { version = "1.55.0", features = ["rt-multi-thread", "macros"] }
-tracing = "0.1.45"
-tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
 
 [lints]
 workspace = true

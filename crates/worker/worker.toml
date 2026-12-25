@@ -1,0 +1,16 @@
+[database]
+# URL is a secret. Set WORKER__DATABASE__URL instead.
+# url = ""
+
+[worker]
+# Jobs to run at once.
+max_jobs = 4
+
+# Tries before a job is marked failed.
+max_attempts = 3
+
+# Limit for one attempt, including the download.
+job_timeout_secs = 600
+
+# The verifier binary. By default, the one next to the worker.
+# verifier = ""

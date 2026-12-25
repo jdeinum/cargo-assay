@@ -24,12 +24,15 @@ I'll write about the progress [here](https://nullspaces.io/blog).
 | [`db`](crates/db)             | Postgres schema and shared domain types                        |
 | [`picker`](crates/picker)     | Records crate versions added or changed in the crates.io index |
 | [`verifier`](crates/verifier) | Checks a published crate against its source                    |
+| [`worker`](crates/worker)     | Runs checks on recorded versions and stores the results        |
 
 ```sh
 git config core.hooksPath .githooks   # fmt, clippy, deny on push
 just db-up                            # Postgres on :5432 (compose.yaml)
 just db-reset                         # wipe its data
 just run                              # run picker against it
+just work                             # check the versions picker found
+just test                             # needs the database too
 just check                            # what the pre-push hook runs
 just prepare                          # after changing any query!
 ```

@@ -1,0 +1,79 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH next AS MATERIALIZED (\n                 SELECT id FROM job\n                 WHERE status = 'queued' AND run_after <= now() AND kind = 'verify'\n                   AND validator = $1 AND toolchain = $2 AND env_rev = $3\n                 ORDER BY run_after, id\n                 LIMIT 1\n                 FOR UPDATE SKIP LOCKED\n             )\n             UPDATE job\n             SET status = 'running',\n                 attempts = attempts + 1,\n                 lease_expires_at = now() + make_interval(secs => $4)\n             FROM next, version v, crate c\n             WHERE job.id = next.id AND v.id = job.version_id AND c.id = v.crate_id\n             RETURNING job.id, job.attempts AS attempt, c.name, v.version, v.checksum",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "job",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "attempt",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "job",
+            "name": "attempts"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "crate",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "version",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "version",
+            "name": "version"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "checksum",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "version",
+            "name": "checksum"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Int4",
+        "Float8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "65e364144cec59121416fdb202a9eb566b35b9575d40bbc7ac33a47f10c4f632"
+}

@@ -1,0 +1,30 @@
+[package]
+name = "worker"
+description = "Runs checks on recorded crate versions and stores the results"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+config.workspace = true
+db = { path = "../db" }
+hex.workspace = true
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls"] }
+secrecy.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["fs", "process", "signal", "sync", "time"] }
+tokio-util = "0.7.20"
+tracing.workspace = true
+tracing-subscriber.workspace = true
+verifier = { path = "../verifier" }
+
+[lints]
+workspace = true
