@@ -25,6 +25,7 @@
             rustToolchain
             just
             git
+            git-cliff
             
             # for CI, which I haven't set up yet
             doppler
