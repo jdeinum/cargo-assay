@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO version (crate_id, version, checksum, published_at)\n             SELECT c.id, t.version, t.checksum, t.published_at\n             FROM unnest($1::text[], $2::text[], $3::text[], $4::timestamptz[])\n                 AS t(name, version, checksum, published_at)\n             JOIN crate c ON c.name = t.name\n             ON CONFLICT (crate_id, version) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "TextArray",
+        "TextArray",
+        "TextArray",
+        "TimestamptzArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9547cd72b067c4617ee399cf1daf123e6421a3c44f554921406457af95d6b5c8"
+}

@@ -9,6 +9,17 @@ license = "MIT"
 repository = "https://github.com/jdeinum/cargo-assay"
 publish = false
 
+[workspace.dependencies]
+anyhow = "1.0.105"
+jiff = "1.1.1"
+sqlx = { version = "0.9.1", default-features = false, features = [
+    "runtime-tokio",
+    "tls-rustls",
+    "postgres",
+    "macros",
+    "migrate",
+] }
+
 [workspace.lints.rust]
 unsafe_code = "forbid"
 unused_must_use = "deny"

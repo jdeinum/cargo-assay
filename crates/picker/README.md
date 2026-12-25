@@ -40,9 +40,9 @@ Unknown keys are an error. Logging follows `RUST_LOG` (default `info`).
 
 ## Schema
 
-Migrations in `migrations/` are embedded and applied at startup.
+Migrations live in [`db`](../db) and are applied at startup. The picker writes:
 
 - `crate(id, name UNIQUE)`
-- `version(id, crate_id → crate, version, UNIQUE(crate_id, version))`
+- `version(id, crate_id → crate, version, checksum, published_at, UNIQUE(crate_id, version))`
 - `cycle(id, index_commit, published_after, recorded_at)`: one row per run
 - `cycle_version(cycle_id → cycle, version_id → version)`: what each run found

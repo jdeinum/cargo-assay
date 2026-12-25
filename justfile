@@ -19,7 +19,7 @@ check:
 
 # Regenerate .sqlx offline query data. Run after changing a query!
 prepare:
-    DATABASE_URL={{db_url}} cargo sqlx migrate run --source crates/picker/migrations
+    DATABASE_URL={{db_url}} cargo sqlx migrate run --source crates/db/migrations
     DATABASE_URL={{db_url}} cargo sqlx prepare --workspace
 
 run *args:

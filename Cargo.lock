@@ -431,6 +431,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "db"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "jiff",
+ "sqlx",
+]
+
+[[package]]
 name = "defmt"
 version = "0.3.101"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2302,6 +2311,8 @@ dependencies = [
  "clap",
  "config",
  "crates-index-diff",
+ "db",
+ "hex",
  "jiff",
  "jiff-sqlx",
  "secrecy",

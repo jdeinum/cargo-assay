@@ -1,44 +1,11 @@
-//! Domain types and their Postgres storage.
-
-use std::fmt;
+//! A cycle and its Postgres storage.
 
 use anyhow::{Context, Result};
-use crates_index_diff::{CrateVersion, gix::ObjectId};
+use crates_index_diff::gix::ObjectId;
+use db::Version;
 use jiff::Timestamp;
 use jiff_sqlx::ToSqlx;
 use sqlx::PgConnection;
-
-/// A crate's name, as it appears in the crates.io index.
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct CrateName(String);
-
-impl CrateName {
-    pub fn as_str(&self) -> &str {
-        &self.0
-    }
-}
-
-impl fmt::Display for CrateName {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(&self.0)
-    }
-}
-
-/// One published version of a crate.
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct Version {
-    pub name: CrateName,
-    pub version: String,
-}
-
-impl From<&CrateVersion> for Version {
-    fn from(v: &CrateVersion) -> Self {
-        Self {
-            name: CrateName(v.name.to_string()),
-            version: v.version.to_string(),
-        }
-    }
-}
 
 /// The versions that changed in the index since the last cycle.
 pub struct Cycle {
@@ -72,6 +39,13 @@ impl Cycle {
             .map(|v| (v.name.as_str(), v.version.as_str()))
             .unzip();
 
+        let checksums: Vec<&str> = self.versions.iter().map(|v| v.checksum.as_str()).collect();
+        let published: Vec<_> = self
+            .versions
+            .iter()
+            .map(|v| v.published_at.to_sqlx())
+            .collect();
+
         let cycle_id = sqlx::query_scalar!(
             "INSERT INTO cycle (index_commit, published_after)
              VALUES ($1, $2)
@@ -94,13 +68,16 @@ impl Cycle {
         .context("inserting crates")?;
 
         sqlx::query!(
-            "INSERT INTO version (crate_id, version)
-             SELECT c.id, t.version
-             FROM unnest($1::text[], $2::text[]) AS t(name, version)
+            "INSERT INTO version (crate_id, version, checksum, published_at)
+             SELECT c.id, t.version, t.checksum, t.published_at
+             FROM unnest($1::text[], $2::text[], $3::text[], $4::timestamptz[])
+                 AS t(name, version, checksum, published_at)
              JOIN crate c ON c.name = t.name
              ON CONFLICT (crate_id, version) DO NOTHING",
             &names as &[&str],
             &versions as &[&str],
+            &checksums as &[&str],
+            &published as _,
         )
         .execute(&mut *conn)
         .await

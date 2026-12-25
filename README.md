@@ -21,6 +21,7 @@ I'll write about the progress [here](https://nullspaces.io/blog).
 
 | Crate                     | Purpose                                                        |
 | ------------------------- | -------------------------------------------------------------- |
+| [`db`](crates/db)         | Postgres schema and shared domain types                        |
 | [`picker`](crates/picker) | Records crate versions added or changed in the crates.io index |
 
 ```sh

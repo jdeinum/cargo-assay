@@ -15,7 +15,6 @@ use anyhow::{Context, Result};
 use clap::Parser;
 use model::Cycle;
 use secrecy::ExposeSecret;
-use sqlx::postgres::PgPoolOptions;
 use tracing::info;
 use tracing_subscriber::EnvFilter;
 
@@ -41,14 +40,7 @@ async fn main() -> Result<()> {
         .url
         .context("database url not set. Use PICKER__DATABASE__URL")?;
 
-    let pool = PgPoolOptions::new()
-        .connect(url.expose_secret())
-        .await
-        .context("connecting to postgres")?;
-    sqlx::migrate!()
-        .run(&pool)
-        .await
-        .context("running migrations")?;
+    let pool = db::connect(url.expose_secret()).await?;
 
     let published_after = config.index.published_after();
     let stored = Cycle::last_commit(&mut *pool.acquire().await?).await?;

@@ -8,9 +8,10 @@ use crates_index_diff::{
     gix::{self, ObjectId},
     index::{CloneOptions, diff::Order},
 };
+use db::{CrateName, Version};
 use jiff::Timestamp;
 
-use crate::model::{Cycle, Version};
+use crate::model::Cycle;
 use tracing::{info, warn};
 
 /// Never interrupted, but index changes require it
@@ -105,16 +106,21 @@ fn versions(changes: &[Change], published_after: Timestamp) -> Vec<Version> {
             | Change::Unyanked(v) => Some(v),
             Change::CrateDeleted { .. } | Change::VersionDeleted(_) => None,
         })
-        .filter(|v| published(v).is_some_and(|t| t >= published_after))
-        .map(Version::from)
+        .filter_map(version)
+        .filter(|v| v.published_at >= published_after)
         .collect::<BTreeSet<_>>()
         .into_iter()
         .collect()
 }
 
-/// When `v` was published, from the index's `pubtime` field.
-fn published(v: &CrateVersion) -> Option<Timestamp> {
-    v.publish_time.as_deref()?.parse().ok()
+/// The index entry `v` as a [`Version`], or `None` without a valid publish time.
+fn version(v: &CrateVersion) -> Option<Version> {
+    Some(Version {
+        name: CrateName::from(v.name.to_string()),
+        version: v.version.to_string(),
+        checksum: hex::encode(v.checksum),
+        published_at: v.publish_time.as_deref()?.parse().ok()?,
+    })
 }
 
 fn show(commit: Option<ObjectId>) -> String {
